@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafafa">
+  <title>Walk2Cam — A Dataset and Benchmark for Face–Gait Recognition</title>
+  <meta name="description" content="Walk2Cam is a real-world dataset of indoor approach videos for studying visual quality in face and gait recognition.">
+  <meta name="author" content="Federico Boscolo, Grazia De Mola, Fabrizio Lamberti">
+  <link rel="canonical" href="https://walk2cam.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Walk2Cam">
+  <meta property="og:description" content="A real-world video dataset and benchmark for face and gait recognition.">
+  <meta property="og:url" content="https://walk2cam.github.io/">
+  <meta property="og:image" content="https://walk2cam.github.io/assets/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Walk2Cam, with five appearance conditions from the dataset.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="Assessing Visual Quality for Face–Gait Recognition: A Real-World Video Dataset and Benchmark">
+  <meta name="citation_author" content="Federico Boscolo">
+  <meta name="citation_author" content="Grazia De Mola">
+  <meta name="citation_author" content="Fabrizio Lamberti">
+  <meta name="citation_conference_title" content="2027 IEEE 17th Annual Computing and Communication Workshop and Conference (CCWC)">
+  <meta name="citation_pdf_url" content="https://walk2cam.github.io/assets/paper/walk2cam-manuscript.pdf">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <script src="assets/js/config.js?v=2" defer></script>
+  <script src="assets/js/main.js?v=2" defer></script>
+</head>
+<body>
+  <main class="container" id="top">
+    <header class="hero">
+      <h1>Walk<span>2</span>Cam</h1>
+      <p class="paper-title">Assessing Visual Quality for Face–Gait Recognition: A Real-World Video Dataset and Benchmark</p>
+      <ul class="authors" aria-label="Authors">
+        <li><a href="http://federicoboscolo.github.io">Federico Boscolo</a></li>
+        <li><a href="#">Grazia De Mola</a></li>
+        <li><a href="mailto:fabrizio.lamberti@polito.it">Fabrizio Lamberti</a></li>
+      </ul>
+      <p class="affiliation">Department of Control and Computer Engineering<br>Politecnico di Torino · Turin, Italy</p>
+      <p class="paper-venue">IEEE CCWC 2027</p>
+
+      <nav class="resource-buttons" aria-label="Project resources">
+        <a class="pill pill-primary" href="assets/paper/walk2cam-manuscript.pdf">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 12h6M9 16h6"/></svg>
+          Paper
+        </a>
+        <a class="pill" href="https://github.com/federicoboscolo/walk2cam">
+          <img class="github-icon" src="assets/icons/github.svg" alt="" width="17" height="17">
+          GitHub repo
+        </a>
+        <a class="pill" href="#dataset-access" data-dataset-link>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>
+          Dataset
+        </a>
+      </nav>
+    </header>
+
+    <figure class="teaser" aria-label="Walk2Cam appearance conditions">
+      <ul class="condition-strip">
+        <li class="condition">
+          <img src="assets/figures/condition-normal.webp" alt="Participant walking toward the camera in plain clothing." width="350" height="460" fetchpriority="high">
+          <span>Normal</span>
+        </li>
+        <li class="condition">
+          <img src="assets/figures/condition-backpack.webp" alt="Participant approaching with a backpack over one shoulder." width="350" height="460">
+          <span>Backpack</span>
+        </li>
+        <li class="condition">
+          <img src="assets/figures/condition-bag-in-hand.webp" alt="Participant approaching with a bag in hand." width="350" height="460">
+          <span>Bag in hand</span>
+        </li>
+        <li class="condition">
+          <img src="assets/figures/condition-bag-with-backpack.webp" alt="Participant approaching with a bag in hand and a backpack." width="350" height="460">
+          <span>Bag + backpack</span>
+        </li>
+        <li class="condition">
+          <img src="assets/figures/condition-smartphone.webp" alt="Participant approaching while looking down at a smartphone." width="350" height="460">
+          <span>Smartphone</span>
+        </li>
+      </ul>
+      <figcaption class="teaser-actions">
+        <a class="figure-link" href="assets/figures/conditions.webp" id="view-figure">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg>
+          View original figure
+        </a>
+      </figcaption>
+    </figure>
+
+    <div class="metrics" aria-label="Dataset at a glance">
+      <!-- Update the counts and remove the provisional note once release totals are confirmed. -->
+      <dl class="dataset-numbers">
+        <div><dt>RGB videos</dt><dd>984</dd></div>
+        <div><dt>Participants</dt><dd>43</dd></div>
+        <div><dt>Conditions × speeds</dt><dd>5 × 3</dd></div>
+        <div><dt>Recording format</dt><dd>4K / 60 Hz</dd></div>
+      </dl>
+    </div>
+
+    <section class="section narrow" id="dataset" aria-labelledby="dataset-title">
+      <h2 id="dataset-title">Dataset Specifications</h2>
+      <div class="table-frame">
+        <table aria-labelledby="dataset-title">
+          <tbody>
+            <tr><th scope="row">Setting</th><td>Indoor approaches to a fixed camera</td></tr>
+            <tr><th scope="row">Camera</th><td>DJI Osmo Action 4 · 120° field of view</td></tr>
+            <tr><th scope="row">Recording format</th><td>3840 × 2160 RGB · 60 Hz</td></tr>
+            <tr><th scope="row">Camera height</th><td>1.5 m</td></tr>
+            <tr><th scope="row">Starting distance</th><td>About 8 m from the camera</td></tr>
+            <tr><th scope="row">Walking speeds</th><td>Slow, medium, fast</td></tr>
+            <tr><th scope="row">Appearance conditions</th><td>Normal, backpack, bag in hand, bag in hand with backpack, smartphone</td></tr>
+            <tr><th scope="row">Clip duration</th><td>Median 7.69 s · IQR 6.54–9.18 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section narrow" id="resources" aria-labelledby="resources-title">
+      <h2 id="resources-title">Paper, code &amp; data</h2>
+      <ul class="resource-list">
+        <li><span>Paper</span><a href="assets/paper/walk2cam-manuscript.pdf">Read manuscript</a></li>
+        <li>
+          <span>GitHub repo</span>
+          <a class="repo-link" href="https://github.com/federicoboscolo/walk2cam">
+            <img class="github-icon" src="assets/icons/github.svg" alt="" width="17" height="17">
+            View repository
+          </a>
+        </li>
+        <li>
+          <span>Dataset on Zenodo</span>
+          <span class="link-pending" id="zenodo-pending">Record link pending</span>
+          <a hidden data-dataset-link id="zenodo-link" href="#dataset-access">View Zenodo record</a>
+        </li>
+      </ul>
+      <div class="access" id="dataset-access">
+        <h3>Dataset access</h3>
+        <p>Walk2Cam is free for research use. To use the dataset, request access through its Zenodo record.</p>
+        <p>The acquisition and storage protocol was approved by Politecnico di Torino’s Research Ethics Committee (prot. no. 81081/2025). Participants provided written consent covering research use and dataset publication.</p>
+      </div>
+    </section>
+
+    <section class="section narrow" id="citation" aria-labelledby="citation-title">
+      <h2 id="citation-title">Cite this work</h2>
+      <div class="citation-box">
+        <div class="citation-toolbar">
+          <a href="citation.bib" download>Download BibTeX</a>
+          <button type="button" class="copy-button" id="copy-citation" hidden>Copy BibTeX</button>
+        </div>
+        <pre><code id="bibtex">@inproceedings{walk2cam_dataset,
+  author    = {Boscolo, Federico and De Mola, Grazia
+               and Lamberti, Fabrizio},
+  title     = {Assessing Visual Quality for {Face--Gait}
+               Recognition: A Real-World Video Dataset and Benchmark},
+  booktitle = {2027 IEEE 17th Annual Computing and Communication
+               Workshop and Conference (CCWC)},
+  year      = {2027},
+  url       = {https://walk2cam.github.io/}
+}</code></pre>
+        <span id="copy-status" class="sr-only" role="status"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <a class="footer-logo" href="#top">Walk<span>2</span>Cam</a>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <dialog id="figure-dialog" aria-label="Walk2Cam appearance conditions">
+    <button class="figure-close" type="button" aria-label="Close enlarged figure" autofocus>
+      <img alt="Five example conditions: normal walking, backpack, bag in hand, bag in hand with backpack, and smartphone." width="2400" height="732">
+    </button>
+  </dialog>
+</body>
+</html>
